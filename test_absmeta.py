@@ -208,6 +208,7 @@ class TestLitRPGExpansion(unittest.TestCase):
         self.assertIn("Fantasy", output["genres"])
         self.assertEqual(output["title"], "He Who Fights with Monsters 1")
         self.assertEqual(output["subtitle"], "A LitRPG Adventure")
+        self.assertEqual(output["tags"][:2], ["Autoloaded", "Audible"])
         self.assertEqual(output["publishedYear"], "2021")
         self.assertEqual(output["publishedDate"], "2021-03-09")
         self.assertNotIn("explicit", output)
@@ -293,6 +294,19 @@ class TestLitRPGExpansion(unittest.TestCase):
         })
         self.assertIs(output["explicit"], True)
         self.assertIs(output["abridged"], True)
+
+    def test_abs_from_libation_without_source_tags(self):
+        output = abs_from_libation(
+            {
+                "title": "Mort",
+                "asin": "B09LZ58X8G",
+                "category_ladders": [{"ladder": [{"name": "Fantasy"}]}],
+            },
+            include_source_tags=False,
+        )
+        self.assertNotIn("Autoloaded", output["tags"])
+        self.assertNotIn("Audible", output["tags"])
+        self.assertIn("Fantasy", output["tags"])
 
     def test_abs_from_libation_fullwidth_colon(self):
         input_data = {

@@ -233,7 +233,7 @@ def abs_from_pylibby(container, mark_autoloaded=["Misordered"]):
 
     return output_data
 
-def abs_from_libation(input_data, canonical_asin=None, isbn=None):
+def abs_from_libation(input_data, canonical_asin=None, isbn=None, include_source_tags=True):
     # Extracting tags from each ladder
     raw_tags = set()
     for ladder_group in input_data.get("category_ladders", []):
@@ -287,9 +287,10 @@ def abs_from_libation(input_data, canonical_asin=None, isbn=None):
     published_year = str(published_raw).split("-")[0] if published_raw else ""
     published_date = str(published_raw)[:10] if published_raw else ""
 
+    source_tags = ["Autoloaded", "Audible"] if include_source_tags else []
     output_data = {
         "genres": genres,
-        "tags": ["Autoloaded", "Audible"] + [t for t in tags if t not in {"Autoloaded", "Audible"}],
+        "tags": source_tags + [t for t in tags if t not in {"Autoloaded", "Audible"}],
         "series": orders,
         "title": title_main,
         "subtitle": subtitle_raw,

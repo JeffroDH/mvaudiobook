@@ -994,7 +994,11 @@ def run_metadata_only(library: str, overwrite: bool = False) -> dict:
                 raw_meta = json.load(f)
             if not isinstance(raw_meta, dict):
                 raise ValueError("Libation metadata is not a JSON object")
-            abs_meta = abs_from_libation(raw_meta)
+            abs_meta = abs_from_libation(raw_meta, include_source_tags=False)
+            abs_meta["tags"] = [
+                tag for tag in abs_meta.get("tags", [])
+                if tag not in {"Autoloaded", "Audible"}
+            ]
         except Exception as e:
             stats["errors"] += 1
             print(f"Error converting {src_meta}: {e}")
